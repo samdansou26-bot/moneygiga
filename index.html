@@ -38,5 +38,67 @@ footer{padding:20px;color:#888;font-size:14px}
 style="position:fixed; bottom:20px; right:20px; background:#25D366; color:white; padding:15px 20px; border-radius:50px; font-weight:bold; text-decoration:none; box-shadow:0 4px 10px rgba(0,0,0,0.3); z-index:999;">
 💬 Contacte-moi sur WhatsApp
 </a>
+<!-- 3 IDEES SANS WHATSAPP -->
+<div style="padding:15px;">
+  <h2 style="color:#fff;">🔥 3 idées pour commencer</h2>
+
+  <div onclick="ouvrir('detail1')" style="background:#111; padding:15px; border-radius:15px; margin-bottom:12px;">
+    <h3 style="color:#00ff88;">1. Vente en ligne</h3>
+    <p style="color:#fff;">Vends des produits sur WhatsApp, Facebook et TikTok.</p>
+    <p id="detail1" style="display:none; color:#ffcc00;">👉 Tu vas apprendre à choisir un produit, trouver des clients et vendre avec ton téléphone.</p>
+    <p style="color:#00ff88;">Voir plus ▼</p>
+  </div>
+
+  <div onclick="ouvrir('detail2')" style="background:#111; padding:15px; border-radius:15px; margin-bottom:12px;">
+    <h3 style="color:#00ff88;">2. Création de contenu</h3>
+    <p style="color:#fff;">TikTok, YouTube, Facebook. Ton téléphone est ton outil.</p>
+    <p id="detail2" style="display:none; color:#ffcc00;">👉 Tu vas apprendre à filmer, monter et poster pour gagner des abonnés.</p>
+    <p style="color:#00ff88;">Voir plus ▼</p>
+  </div>
+
+  <div onclick="ouvrir('detail3')" style="background:#111; padding:15px; border-radius:15px; margin-bottom:12px;">
+    <h3 style="color:#00ff88;">3. Services en ligne</h3>
+    <p style="color:#fff;">Design, montage vidéo, rédaction, community management.</p>
+    <p id="detail3" style="display:none; color:#ffcc00;">👉 Tu vas apprendre à proposer un service et être payé.</p>
+    <p style="color:#00ff88;">Voir plus ▼</p>
+  </div>
+
+  <div style="text-align:center; margin-top:20px;">
+    <button onclick="ouvrirForm()" style="width:100%; background:#fff; color:#000; padding:14px; border-radius:30px; font-weight:bold; border:none;">Rejoindre MoneyGiga</button>
+    <br><br>
+    <button onclick="ouvrirForm()" style="width:100%; background:#25D366; color:#fff; padding:14px; border-radius:30px; font-weight:bold; border:none;">💬 Contacte-moi</button>
+  </div>
+
+  <!-- FORMULAIRE CACHE -->
+  <div id="formulaire" style="display:none; background:#fff; padding:20px; border-radius:15px; margin-top:20px; text-align:center;">
+    <h3>Rejoindre MoneyGiga</h3>
+    <input id="nom2" type="text" placeholder="Ton nom" style="padding:12px; width:90%; margin-bottom:10px; border-radius:10px; border:1px solid #ccc;"><br>
+    <input id="tel2" type="text" placeholder="Ton numéro" style="padding:12px; width:90%; margin-bottom:10px; border-radius:10px; border:1px solid #ccc;"><br>
+    <select id="choix" style="padding:12px; width:95%; margin-bottom:10px; border-radius:10px;">
+      <option>Vente en ligne</option>
+      <option>Création de contenu</option>
+      <option>Services en ligne</option>
+    </select><br>
+    <button onclick="envoyer()" style="padding:12px 20px; background:#000; color:#fff; border:none; border-radius:10px;">Envoyer</button>
+    <p id="merci" style="display:none; color:green; font-weight:bold; margin-top:10px;">✅ Merci ! On t'a bien enregistré. On va te contacter bientôt.</p>
+  </div>
+</div>
+
+<script>
+function ouvrir(id){
+  var e = document.getElementById(id);
+  if(e.style.display === "none"){ e.style.display = "block"; }
+  else { e.style.display = "none"; }
+}
+function ouvrirForm(){
+  document.getElementById('formulaire').style.display = "block";
+  document.getElementById('formulaire').scrollIntoView({behavior:'smooth'});
+}
+function envoyer(){
+  var nom = document.getElementById('nom2').value;
+  if(nom === ""){ alert("Mets ton nom d'abord"); return; }
+  document.getElementById('merci').style.display = "block";
+}
+</script>
 </body>
 </html>
